@@ -1,4 +1,7 @@
 {
+    depfiles_format = "gcc",
+    depfiles = "tiny_gltf_v3.o: libs/tinygltf/tiny_gltf_v3.c libs/tinygltf/tiny_gltf_v3.h  libs/tinygltf/tinygltf_json_c.h\
+",
     values = {
         "/usr/bin/gcc",
         {
@@ -6,18 +9,17 @@
             "-fvisibility=hidden",
             "-O3",
             "-Isrc",
+            "-Isrc/app",
+            "-Isrc/ui",
+            "-Isrc/core",
+            "-Isrc/io",
             "-Ilibs",
-            "-Ilibs/tinygltf",
             "-Ilibs/imgui",
             "-Ilibs/rlimgui",
-            "-DTINYGLTF3_ENABLE_FS",
-            "-pthread",
+            "-Ilibs/tinygltf",
             "-DNDEBUG"
         }
     },
-    depfiles_format = "gcc",
-    depfiles = "tiny_gltf_v3.o: libs/tinygltf/tiny_gltf_v3.c libs/tinygltf/tiny_gltf_v3.h  libs/tinygltf/tinygltf_json_c.h\
-",
     files = {
         "libs/tinygltf/tiny_gltf_v3.c"
     }

@@ -7,20 +7,26 @@ else
     add_requires("raylib")
 end
 
+add_requires("raylib")
+
 target("twodi")
     set_kind("binary")
-    add_files("src/*.cpp", "libs/imgui/*.cpp", "libs/rlimgui/*.cpp")
-    add_includedirs("src", "libs", "libs/imgui", "libs/rlimgui", "libs/tinygltf")
     add_packages("raylib")
-
-    if is_plat("wasm") then
-        set_extension(".html")
-        add_ldflags(
-            "-sUSE_GLFW=3",
-            "-sUSE_WEBGL2=1",
-            "-sFULL_ES3=1",
-            "-sALLOW_MEMORY_GROWTH=1",
-            "-sEXPORTED_RUNTIME_METHODS=['ccall','cwrap']",
-            { force = true }
-        )
-    end
+    add_files(
+        "src/*.cpp",
+        "src/**.cpp",
+        "libs/imgui/*.cpp",
+        "libs/rlimgui/*.cpp",
+        "libs/tinygltf/tiny_gltf_v3.c"
+    )
+    add_includedirs(
+        "src",
+        "src/app",
+        "src/ui",
+        "src/core",
+        "src/io",
+        "libs",
+        "libs/imgui",
+        "libs/rlimgui",
+        "libs/tinygltf"
+    )

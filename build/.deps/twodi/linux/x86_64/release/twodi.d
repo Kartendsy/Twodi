@@ -1,4 +1,14 @@
 {
+    files = {
+        "build/.objs/twodi/linux/x86_64/release/libs/imgui/imgui.cpp.o",
+        "build/.objs/twodi/linux/x86_64/release/libs/imgui/imgui_demo.cpp.o",
+        "build/.objs/twodi/linux/x86_64/release/libs/imgui/imgui_draw.cpp.o",
+        "build/.objs/twodi/linux/x86_64/release/libs/imgui/imgui_tables.cpp.o",
+        "build/.objs/twodi/linux/x86_64/release/libs/imgui/imgui_widgets.cpp.o",
+        "build/.objs/twodi/linux/x86_64/release/libs/rlimgui/rlImGui.cpp.o",
+        "build/.objs/twodi/linux/x86_64/release/libs/tinygltf/tiny_gltf_v3.c.o",
+        "build/.objs/twodi/linux/x86_64/release/src/main.cpp.o"
+    },
     values = {
         "/usr/bin/g++",
         {
@@ -41,19 +51,7 @@
             "-lxcb-xvmc",
             "-lXau",
             "-lXdmcp",
-            "-lOpenGL",
-            "-pthread"
+            "-lOpenGL"
         }
-    },
-    files = {
-        "build/.objs/twodi/linux/x86_64/release/libs/imgui/imgui.cpp.o",
-        "build/.objs/twodi/linux/x86_64/release/libs/imgui/imgui_demo.cpp.o",
-        "build/.objs/twodi/linux/x86_64/release/libs/imgui/imgui_draw.cpp.o",
-        "build/.objs/twodi/linux/x86_64/release/libs/imgui/imgui_tables.cpp.o",
-        "build/.objs/twodi/linux/x86_64/release/libs/imgui/imgui_widgets.cpp.o",
-        "build/.objs/twodi/linux/x86_64/release/libs/rlimgui/rlImGui.cpp.o",
-        "build/.objs/twodi/linux/x86_64/release/libs/tinygltf/tiny_gltf_v3.c.o",
-        "build/.objs/twodi/linux/x86_64/release/src/main.cpp.o",
-        "build/.objs/twodi/linux/x86_64/release/src/tinygltf_impl.cpp.o"
     }
 }
