@@ -93,7 +93,7 @@ struct AppState {
 
 
 
-  bool autoResizeOnImport = true;
+  bool autoResizeOnImported = true;
 
   bool edgeOnlyDepth = false;
 
@@ -133,7 +133,7 @@ struct AppState {
 
   std::string statusMsg = "twodi siap · Scroll zoom · Middle-drag pan · Klik "
 
-                          "kiri gambar · Klik kanan hapus";
+                          "left image · Right-click remove";
 
 
 

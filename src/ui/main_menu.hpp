@@ -1,11 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Kartendsy
 
-
-
 #pragma once
-
-
 
 #include "../app/app_state.hpp"
 
@@ -17,8 +13,6 @@
 
 #include "../io/palette_gpl.hpp"
 
-
-
 #include "../../libs/imgui/imgui.h"
 
 #include "../../libs/portable-file-dialogs.h"
@@ -29,11 +23,7 @@
 
 #include <vector>
 
-
-
 namespace main_menu {
-
-
 
 inline void triggerUndo(AppState &st) {
 
@@ -44,12 +34,8 @@ inline void triggerUndo(AppState &st) {
     st.meshDirty = true;
 
     st.statusMsg = "Undo";
-
   }
-
 }
-
-
 
 inline void triggerRedo(AppState &st) {
 
@@ -60,12 +46,8 @@ inline void triggerRedo(AppState &st) {
     st.meshDirty = true;
 
     st.statusMsg = "Redo";
-
   }
-
 }
-
-
 
 inline void createNewGrid(AppState &st, int size) {
 
@@ -82,10 +64,7 @@ inline void createNewGrid(AppState &st, int size) {
   st.statusMsg = "Grid baru dibuat (" + std::to_string(clampedSize) + "x" +
 
                  std::to_string(clampedSize) + ")";
-
 }
-
-
 
 inline void importImageFromPath(AppState &st, const std::string &path) {
 
@@ -97,7 +76,7 @@ inline void importImageFromPath(AppState &st, const std::string &path) {
 
           path, st.project, static_cast<uint8_t>(st.activeDepth),
 
-          st.autoResizeOnImport, st.edgeOnlyDepth,
+          st.autoResizeOnImported, st.edgeOnlyDepth,
 
           static_cast<uint8_t>(st.innerDepth), colCount, cellCount)) {
 
@@ -111,23 +90,20 @@ inline void importImageFromPath(AppState &st, const std::string &path) {
 
     st.meshDirty = true;
 
-    st.statusMsg = "Import " + path + " (" + std::to_string(st.project.width) +
+    st.statusMsg = "Imported " + path + " (" +
+                   std::to_string(st.project.width) +
 
                    "x" + std::to_string(st.project.height) + ", " +
 
-                   std::to_string(colCount) + " warna, " +
+                   std::to_string(colCount) + " colors, " +
 
                    std::to_string(cellCount) + " sel)";
 
   } else {
 
-    st.statusMsg = "Gagal import gambar: " + path;
-
+    st.statusMsg = "Failed to import image: " + path;
   }
-
 }
-
-
 
 inline void exportModelToPath(AppState &st, const std::string &path,
 
@@ -140,8 +116,6 @@ inline void exportModelToPath(AppState &st, const std::string &path,
   int triCount = 0;
 
   bool ok = false;
-
-
 
   if (resolvedFmt == ExportFormat::Obj) {
 
@@ -160,10 +134,7 @@ inline void exportModelToPath(AppState &st, const std::string &path,
     ok = exporter_gltf::exportGltf(targetPath, st.project, st.depthScale,
 
                                    st.exportScale, &triCount);
-
   }
-
-
 
   if (ok) {
 
@@ -177,13 +148,9 @@ inline void exportModelToPath(AppState &st, const std::string &path,
 
   } else {
 
-    st.statusMsg = "Gagal export ke " + targetPath;
-
+    st.statusMsg = "Failed export ke " + targetPath;
   }
-
 }
-
-
 
 inline void triggerImportImageDialog(AppState &st) {
 
@@ -191,7 +158,7 @@ inline void triggerImportImageDialog(AppState &st) {
 
       pfd::open_file(
 
-          "Import Gambar ke twodi", st.lastImagePath,
+          "Imported Image ke twodi", st.lastImagePath,
 
           {"Image Files", "*.png *.jpg *.jpeg *.bmp *.tga", "All Files", "*"},
 
@@ -202,16 +169,12 @@ inline void triggerImportImageDialog(AppState &st) {
   if (!selection.empty()) {
 
     importImageFromPath(st, selection[0]);
-
   }
-
 }
-
-
 
 inline void triggerImportGplDialog(AppState &st) {
 
-  auto selection = pfd::open_file("Import Palette (.gpl)", st.lastGplPath,
+  auto selection = pfd::open_file("Imported Palette (.gpl)", st.lastGplPath,
 
                                   {"GIMP Palette", "*.gpl", "All Files", "*"},
 
@@ -231,19 +194,14 @@ inline void triggerImportGplDialog(AppState &st) {
 
       st.statusMsg =
 
-          "Import " + std::to_string(count) + " warna dari " + selection[0];
+          "Imported " + std::to_string(count) + " colors from " + selection[0];
 
     } else {
 
-      st.statusMsg = "Gagal import .gpl: " + selection[0];
-
+      st.statusMsg = "Failed to import .gpl: " + selection[0];
     }
-
   }
-
 }
-
-
 
 inline void triggerExportGplDialog(AppState &st) {
 
@@ -265,19 +223,14 @@ inline void triggerExportGplDialog(AppState &st) {
 
       st.lastGplPath = target;
 
-      st.statusMsg = "Palette disimpan ke " + target;
+      st.statusMsg = "Palette saved to " + target;
 
     } else {
 
-      st.statusMsg = "Gagal export .gpl ke " + target;
-
+      st.statusMsg = "Failed export .gpl ke " + target;
     }
-
   }
-
 }
-
-
 
 inline void triggerExportModelDialog(AppState &st, ExportFormat fmt) {
 
@@ -291,15 +244,15 @@ inline void triggerExportModelDialog(AppState &st, ExportFormat fmt) {
 
           ? std::vector<std::string>{"Wavefront OBJ", "*.obj", "All Files", "*"}
 
-      : (st.exportFmt == ExportFormat::Glb)
+          : (st.exportFmt == ExportFormat::Glb)
 
-          ? std::vector<std::string>{"glTF Binary", "*.glb", "All Files", "*"}
+                ? std::vector<std::string>{"glTF Binary", "*.glb", "All Files",
+                                           "*"}
 
-          : std::vector<std::string>{"glTF JSON", "*.gltf", "All Files", "*"};
+                : std::vector<std::string>{"glTF JSON", "*.gltf", "All Files",
+                                           "*"};
 
-
-
-  std::string picked = pfd::save_file("Export Model 3D dari twodi",
+  std::string picked = pfd::save_file("Export Model 3D from twodi",
 
                                       defaultTarget, filters, pfd::opt::none)
 
@@ -308,12 +261,8 @@ inline void triggerExportModelDialog(AppState &st, ExportFormat fmt) {
   if (!picked.empty()) {
 
     exportModelToPath(st, picked, st.exportFmt);
-
   }
-
 }
-
-
 
 inline void drawMenuBarAndPopups(AppState &st) {
 
@@ -326,33 +275,29 @@ inline void drawMenuBarAndPopups(AppState &st) {
         st.newGridSizeInput = st.project.width;
 
         st.openNewGridModal = true;
-
       }
 
       ImGui::Separator();
 
-      ImGui::Checkbox("Sesuaikan Ukuran Grid saat Import",
+      ImGui::Checkbox("Adjust the Grid Size During Import",
 
-                      &st.autoResizeOnImport);
+                      &st.autoResizeOnImported);
 
-      if (ImGui::MenuItem("Import Image...")) {
+      if (ImGui::MenuItem("Imported Image...")) {
 
         triggerImportImageDialog(st);
-
       }
 
       ImGui::Separator();
 
-      if (ImGui::MenuItem("Import Palette (.gpl)...")) {
+      if (ImGui::MenuItem("Imported Palette (.gpl)...")) {
 
         triggerImportGplDialog(st);
-
       }
 
       if (ImGui::MenuItem("Export Palette (.gpl)...")) {
 
         triggerExportGplDialog(st);
-
       }
 
       ImGui::Separator();
@@ -360,39 +305,31 @@ inline void drawMenuBarAndPopups(AppState &st) {
       if (ImGui::MenuItem("Export OBJ...")) {
 
         triggerExportModelDialog(st, ExportFormat::Obj);
-
       }
 
       if (ImGui::MenuItem("Export GLB...")) {
 
         triggerExportModelDialog(st, ExportFormat::Glb);
-
       }
 
       if (ImGui::MenuItem("Export GLTF...")) {
 
         triggerExportModelDialog(st, ExportFormat::Gltf);
-
       }
 
       ImGui::EndMenu();
-
     }
-
-
 
     if (ImGui::BeginMenu("Edit")) {
 
       if (ImGui::MenuItem("Undo", "Ctrl+Z", false, st.project.canUndo())) {
 
         triggerUndo(st);
-
       }
 
       if (ImGui::MenuItem("Redo", "Ctrl+Y", false, st.project.canRedo())) {
 
         triggerRedo(st);
-
       }
 
       ImGui::Separator();
@@ -400,14 +337,10 @@ inline void drawMenuBarAndPopups(AppState &st) {
       if (ImGui::MenuItem("Reset 2D Zoom & Pan")) {
 
         st.reset2dView();
-
       }
 
       ImGui::EndMenu();
-
     }
-
-
 
     if (ImGui::BeginMenu("Depth")) {
 
@@ -428,7 +361,6 @@ inline void drawMenuBarAndPopups(AppState &st) {
                              "%.2f")) {
 
         st.meshDirty = true;
-
       }
 
       if (ImGui::Button("Apply Edge-Only")) {
@@ -442,14 +374,10 @@ inline void drawMenuBarAndPopups(AppState &st) {
         st.meshDirty = true;
 
         st.statusMsg = "Edge-only depth diterapkan";
-
       }
 
       ImGui::EndMenu();
-
     }
-
-
 
     if (ImGui::BeginMenu("View")) {
 
@@ -460,7 +388,6 @@ inline void drawMenuBarAndPopups(AppState &st) {
         st.show3dViewport = true;
 
         st.focus3dTab = true;
-
       }
 
       ImGui::Checkbox("Checkerboard Background", &st.showCheckerBg);
@@ -472,20 +399,15 @@ inline void drawMenuBarAndPopups(AppState &st) {
       if (ImGui::MenuItem("Reset Dock Layout")) {
 
         st.firstLayoutInit = true;
-
       }
 
       if (ImGui::MenuItem("Reset 3D Camera")) {
 
         st.reset3dCamera();
-
       }
 
       ImGui::EndMenu();
-
     }
-
-
 
     if (ImGui::BeginMenu("Export")) {
 
@@ -508,40 +430,28 @@ inline void drawMenuBarAndPopups(AppState &st) {
       if (ImGui::MenuItem("Export via Dialog...")) {
 
         triggerExportModelDialog(st, st.exportFmt);
-
       }
 
       ImGui::EndMenu();
-
     }
 
-
-
     ImGui::EndMenuBar();
-
   }
-
-
 
   if (st.openNewGridModal) {
 
     ImGui::OpenPopup("New Grid Size");
 
     st.openNewGridModal = false;
-
   }
-
-
 
   if (ImGui::BeginPopupModal("New Grid Size", nullptr,
 
                              ImGuiWindowFlags_AlwaysAutoResize)) {
 
-    ImGui::Text("Pilih ukuran grid baru (persegi, maks %d):", MAX_GRID_SIZE);
+    ImGui::Text("Select a new grid size (square, max %d):", MAX_GRID_SIZE);
 
     ImGui::Spacing();
-
-
 
     if (ImGui::Button("16x16"))
 
@@ -559,36 +469,26 @@ inline void drawMenuBarAndPopups(AppState &st) {
 
       st.newGridSizeInput = 64;
 
-
-
-    ImGui::SliderInt("Ukuran", &st.newGridSizeInput, 4, MAX_GRID_SIZE);
+    ImGui::SliderInt("Size", &st.newGridSizeInput, 4, MAX_GRID_SIZE);
 
     ImGui::Spacing();
 
-
-
-    if (ImGui::Button("Buat Grid", ImVec2(110, 0))) {
+    if (ImGui::Button("Create Grid", ImVec2(110, 0))) {
 
       createNewGrid(st, st.newGridSizeInput);
 
       ImGui::CloseCurrentPopup();
-
     }
 
     ImGui::SameLine();
 
-    if (ImGui::Button("Batal", ImVec2(110, 0))) {
+    if (ImGui::Button("Cancel", ImVec2(110, 0))) {
 
       ImGui::CloseCurrentPopup();
-
     }
 
     ImGui::EndPopup();
-
   }
-
 }
-
-
 
 } // namespace main_menu

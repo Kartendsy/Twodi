@@ -289,7 +289,7 @@ inline BuiltRaylibMesh buildMesh(const ShapeProject &proj,
 
 
 
-  // 1. Greedy Meshing untuk muka depan (+Z) dan belakang (-Z) per kedalaman d
+  // 1. Greedy Meshing for front (+Z) and back (-Z) faces per depth d
 
   for (int d = 1; d <= 16; ++d) {
 

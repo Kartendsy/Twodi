@@ -117,7 +117,7 @@ inline bool importImageToProject(const std::string &imagePath,
 
 
 
-  // Kumpulkan warna unik beserta frekuensi kemunculannya
+  // Collect unique colors and their occurrence frequency
 
   struct ColorFreq {
 
