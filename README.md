@@ -1,31 +1,75 @@
-# twodi
+# Twodi
 
-**twodi** adalah editor pixel 2D dengan pratinjau _3D Viewport_ berbasis tab/jendela mengambang serta ekspor mesh 3D (`.glb`, `.gltf`, dan `.obj`), dibangun menggunakan **C++17**, **Raylib**, **Dear ImGui**, dan **Xmake**.
+**Twodi** is a lightweight C++17 2D pixel art editor with real-time 3D depth-extrusion preview and 3D mesh export, built with **raylib**, **Dear ImGui** (Docking), and **Xmake**.
 
-## Fitur Utama
+---
 
-- **2D Editor sebagai Kanvas Utama**
-  - Mode **Warna** (dengan palet warna dan dukungan impor/ekspor `.gpl`) serta mode **Depth** (`1–16`) lengkap dengan tampilan angka _depth_.
-  - Tool **Brush**, **Eraser**, dan **Fill**, ditambah **Mirror X** dan **Mirror Y**.
-  - **Zoom** (`0.25x` – `16.0x`, terpusat ke posisi kursor via _scroll wheel_ atau tombol `+`/`-`) dan **Pan** (_middle-click drag_ atau `Space + klik kiri`).
-  - **Checkerboard background** serta garis grid dengan _viewport culling_ agar tetap mulus saat memperbesar gambar berukuran besar.
-  - **Reference texture overlay** di mode _Depth_ beserta pengaturan _Ref Opacity_ untuk mempermudah penentuan kedalaman tiap bagian piksel.
-  - **Undo / Redo** (`Ctrl+Z` / `Ctrl+Y` atau `Ctrl+Shift+Z`).
-- **3D Viewport (Tab / Mengambang)**
-  - Pratinjau mesh _real-time_ menggunakan _directional shader_, _wireframe toggle_, kontrol orbit kamera, dan hitung jumlah segitiga (_tris_).
-  - Dapat diletakkan sebagai tab ter-dock atau ditarik keluar menjadi jendela mengambang.
-- **Menu Bar & Dialog**
-  - **File:** _New Grid..._ (popup ukuran grid dengan preset `16x16`, `32x32`, `64x64`, atau slider), _Import Image..._, _Import/Export Palette (.gpl)..._, dan ekspor model.
-  - **Edit:** _Undo_, _Redo_, _Reset 2D Zoom & Pan_.
-  - **Depth:** _Edge-Only Depth_, _Depth (Z)_, _Inner Depth_, _Depth Scale_, dan _Apply Edge-Only_.
-  - **View:** _Show/Focus 3D Viewport Tab_, _Checkerboard Background_, _Pixel Grid Lines_, _Reset Dock Layout_, dan _Reset 3D Camera_.
-  - **Export:** pilih format **GLB**, **GLTF**, atau **OBJ**, atur _Export Scale_, lalu simpan melalui dialog file.
+## Key Features
 
-## Build & Menjalankan
+### 2D Pixel & Depth Canvas
 
-### Desktop (Linux / Xmake)
+- **Dual Editing Modes:** Switch seamlessly between **Color Mode** (palette-driven painting) and **Depth Mode** (`1–16` per-cell depth values with numeric depth overlays).
+- **Drawing Tools & Symmetry:** Includes **Brush**, **Eraser**, and **Fill** tools with **Mirror X** and **Mirror Y** toggles.
+- **Reference Texture Overlay:** Overlay a reference image in _Depth Mode_ with adjustable **Ref Opacity** to sculpt pixel depth accurately against source artwork.
+- **Smooth Navigation & Culling:** Cursor-centered zoom (`0.25x` – `16.0x`), panning (`Middle-drag` or `Space + Left-drag`), checkerboard transparency background, and viewport-culled pixel grid lines for high performance on zoomed-in canvases.
+- **History:** Full snapshot **Undo / Redo** (`Ctrl+Z` / `Ctrl+Y` or `Ctrl+Shift+Z`).
 
-```bash
-xmake
-xmake run
+### Real-Time 3D Viewport
+
+- **Dockable & Detachable Workspace:** Integrated as a tab alongside the 2D canvas or undocked into a floating window via ImGui Docking.
+- **Interactive Mesh Preview:** Real-time extruded voxel-style mesh generation with directional lighting shader, wireframe toggle, triangle count readout, and orbit camera controls.
+- **Edge-Only Depth Shaping:** Automatically extrude outer edges while keeping inner regions recessed using configurable **Depth (Z)**, **Inner Depth**, and **Depth Scale** parameters.
+
+### Import & Export
+
+- **Image Import:** Load `.png`, `.jpg`, `.jpeg`, `.bmp`, and `.tga` files directly into the pixel grid with optional automatic grid resizing.
+- **Palette Management:** Import and export standard GIMP Palette (`.gpl`) files.
+- **3D Mesh Export:** Export vertex-colored 3D models to **GLB** (`.glb`), **glTF** (`.gltf`), and **Wavefront OBJ** (`.obj`) with customizable export scale.
+
+---
+
+## Controls & Shortcuts
+
+| Action                | Shortcut / Input                             |
+| :-------------------- | :------------------------------------------- |
+| **Draw / Apply Tool** | `Left Click` / `Drag`                        |
+| **Zoom Canvas**       | `Mouse Wheel` (cursor-centered) or `+` / `-` |
+| **Pan Canvas**        | `Middle Mouse Drag` or `Space + Left Drag`   |
+| **Undo**              | `Ctrl + Z`                                   |
+| **Redo**              | `Ctrl + Y` or `Ctrl + Shift + Z`             |
+| **Orbit 3D Camera**   | `Left Mouse Drag` (inside 3D Viewport)       |
+| **Zoom 3D Camera**    | `Mouse Wheel` (inside 3D Viewport)           |
+
+---
+
+## Project Structure
+
+```text
+twodi/
+├── xmake.lua
+├── README.md
+├── LICENSE
+├── src/
+│   ├── main.cpp
+│   ├── app/
+│   │   ├── app_state.hpp
+│   │   └── web_io.hpp
+│   ├── ui/
+│   │   ├── ui_theme.hpp
+│   │   ├── main_menu.hpp
+│   │   ├── editor_2d.hpp
+│   │   └── viewport_3d.hpp
+│   ├── core/
+│   │   ├── project.hpp
+│   │   └── mesh_builder.hpp
+│   └── io/
+│       ├── image_importer.hpp
+│       ├── palette_gpl.hpp
+│       ├── exporter_obj.hpp
+│       └── exporter_gltf.hpp
+└── libs/
+    ├── imgui/                 # Dear ImGui (docking branch submodule)
+    ├── rlimgui/               # raylib + Dear ImGui backend
+    ├── tinygltf/              # glTF / GLB writer
+    └── portable-file-dialogs.h
 ```
