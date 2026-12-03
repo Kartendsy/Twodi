@@ -1,11 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Kartendsy
 
-
-
 #pragma once
-
-
 
 #include "../core/mesh_builder.hpp"
 
@@ -13,19 +9,13 @@
 
 #include "raylib.h"
 
-
-
 #include "../../libs/imgui/imgui.h"
 
 #include <cctype>
 
 #include <string>
 
-
-
 enum class ExportFormat { Obj, Glb, Gltf };
-
-
 
 struct AppState {
 
@@ -37,11 +27,9 @@ struct AppState {
 
   ExportFormat exportFmt = ExportFormat::Glb;
 
-
-
   int activeColor = 1;
 
-  int activeDepth = 4;
+  int activeDepth = 1;
 
   int innerDepth = 1;
 
@@ -50,8 +38,6 @@ struct AppState {
   float depthScale = 1.0f;
 
   float exportScale = 1.0f / VOXEL_SIZE;
-
-
 
   // State 2D Editor
 
@@ -69,8 +55,6 @@ struct AppState {
 
   bool mirrorY = false;
 
-
-
   // Tekstur referensi untuk panduan saat mode Depth
 
   Texture2D refTex{};
@@ -81,8 +65,6 @@ struct AppState {
 
   float refOpacity = 0.50f;
 
-
-
   // Path & I/O
 
   std::string lastImagePath = "sprite.png";
@@ -91,13 +73,9 @@ struct AppState {
 
   std::string lastExportPath = "twodi_export";
 
-
-
   bool autoResizeOnImported = true;
 
   bool edgeOnlyDepth = false;
-
-
 
   // State 3D Viewport & Layout
 
@@ -113,15 +91,11 @@ struct AppState {
 
   bool meshDirty = true;
 
-
-
   float yaw = 0.65f;
 
   float pitch = 0.35f;
 
   float dist = 240.0f;
-
-
 
   RenderTexture2D previewRT{};
 
@@ -129,23 +103,16 @@ struct AppState {
 
   Material meshMat{};
 
-
-
   std::string statusMsg = "twodi siap · Scroll zoom · Middle-drag pan · Klik "
 
                           "left image · Right-click remove";
-
-
 
   void reset2dView() {
 
     zoom2d = 1.0f;
 
     pan2d = ImVec2(0.0f, 0.0f);
-
   }
-
-
 
   void reset3dCamera() {
 
@@ -154,10 +121,7 @@ struct AppState {
     pitch = 0.35f;
 
     dist = 240.0f;
-
   }
-
-
 
   void replaceRefTexture(const std::string &path) {
 
@@ -168,7 +132,6 @@ struct AppState {
       refTex = Texture2D{};
 
       hasRefTex = false;
-
     }
 
     Image img = LoadImage(path.c_str());
@@ -182,14 +145,9 @@ struct AppState {
       hasRefTex = (refTex.id != 0);
 
       UnloadImage(img);
-
     }
-
   }
-
 };
-
-
 
 inline ExportFormat detectFormatFromPath(const std::string &path,
 
@@ -202,7 +160,6 @@ inline ExportFormat detectFormatFromPath(const std::string &path,
   if (dot == std::string::npos || (slash != std::string::npos && dot < slash)) {
 
     return fallback;
-
   }
 
   std::string ext = path.substr(dot);
@@ -210,7 +167,6 @@ inline ExportFormat detectFormatFromPath(const std::string &path,
   for (char &ch : ext) {
 
     ch = static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
-
   }
 
   if (ext == ".obj")
@@ -226,14 +182,11 @@ inline ExportFormat detectFormatFromPath(const std::string &path,
     return ExportFormat::Gltf;
 
   return fallback;
-
 }
-
-
 
 inline std::string ensureExtension(const std::string &path, ExportFormat fmt) {
 
-  const char *ext = (fmt == ExportFormat::Obj)   ? ".obj"
+  const char *ext = (fmt == ExportFormat::Obj) ? ".obj"
 
                     : (fmt == ExportFormat::Glb) ? ".glb"
 
@@ -246,14 +199,10 @@ inline std::string ensureExtension(const std::string &path, ExportFormat fmt) {
   if (dot != std::string::npos && (slash == std::string::npos || dot > slash)) {
 
     return path.substr(0, dot) + ext;
-
   }
 
   return path + ext;
-
 }
-
-
 
 inline std::string ensureGplExtension(const std::string &path) {
 
@@ -264,9 +213,7 @@ inline std::string ensureGplExtension(const std::string &path) {
   if (dot != std::string::npos && (slash == std::string::npos || dot > slash)) {
 
     return path.substr(0, dot) + ".gpl";
-
   }
 
   return path + ".gpl";
-
 }
