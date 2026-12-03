@@ -1,0 +1,9 @@
+[submodule "libs/tinygltf"]
+	path = libs/tinygltf
+	url = https://github.com/syoyo/tinygltf.git
+[submodule "libs/rlimgui"]
+	path = libs/rlimgui
+	url = https://github.com/raylib-extras/rlImGui.git
+[submodule "libs/imgui"]
+	path = libs/imgui
+	url = https://github.com/ocornut/imgui.git
